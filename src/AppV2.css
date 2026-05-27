@@ -1,0 +1,199 @@
+/* ── base ───────────────────────────────────────────────────────── */
+.v2-root {
+  position: fixed;
+  inset: 0;
+  background: #080808;
+  overflow: hidden;
+  cursor: none;
+  font-family: system-ui, sans-serif;
+}
+
+/* ── 3D stage ───────────────────────────────────────────────────── */
+.v2-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 120vw;
+  perspective-origin: 50% 50%;
+}
+
+.v2-track {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ── cards ──────────────────────────────────────────────────────── */
+.v2-card {
+  position: absolute;
+  /* size: 16:9 */
+  width:  40vw;
+  height: 22.5vw;
+  top:    -11.25vw;
+  left:   -20vw;
+  border-radius: 1.2vw;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+}
+
+/* inner face that gets the "curve" rotation */
+.v2-card-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  position: relative;
+}
+
+/* subtle grid overlay */
+.v2-card-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: calc(100%/6) calc(100%/5);
+}
+
+.v2-card-num {
+  font-size: 10vw;
+  font-weight: 700;
+  color: rgba(255,255,255,0.07);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  position: relative;
+  z-index: 1;
+}
+
+.v2-card-label {
+  font-size: 1.6vw;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.05em;
+  margin-top: -1vw;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── vignette ───────────────────────────────────────────────────── */
+.v2-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 55% at 50% 50%,
+      transparent 40%,
+      rgba(8,8,8,0.85) 100%);
+  z-index: 5;
+}
+
+/* ── title ──────────────────────────────────────────────────────── */
+.v2-title-wrap {
+  position: absolute;
+  bottom: 7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 3.5rem;
+  overflow: hidden;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.v2-title-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v2-title-item {
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.9);
+  font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ── nav ────────────────────────────────────────────────────────── */
+.v2-nav {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  z-index: 10;
+}
+
+.v2-nav button {
+  background: none;
+  border: none;
+  cursor: none;
+  padding: 0.6rem;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+  display: flex;
+}
+.v2-nav button:hover { opacity: 1; }
+.v2-nav button svg { width: 14px; height: 14px; }
+
+.v2-nav-idx {
+  color: rgba(255,255,255,0.45);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+.v2-nav-idx b { color: #fff; font-weight: 500; }
+.v2-sep { opacity: 0.3; }
+
+/* ── hint ───────────────────────────────────────────────────────── */
+.v2-hint {
+  position: absolute;
+  bottom: 1.2rem;
+  width: 100%;
+  text-align: center;
+  color: rgba(255,255,255,0.2);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 10;
+  pointer-events: none;
+}
+.v2-hint a {
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  pointer-events: all;
+}
+.v2-hint a:hover { color: rgba(255,255,255,0.7); }
+
+/* ── cursor ─────────────────────────────────────────────────────── */
+.v2-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background: #f70806;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1000;
+  will-change: transform;
+}
